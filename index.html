@@ -3,126 +3,307 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini-jeux – Foot-com</title>
-  <meta name="description" content="Entraînez-vous avant la soirée Quizz Football : citez-les tous et compos à compléter.">
+  <title>Soirée « Quizz Football » – Foot-com</title>
+  <meta name="description" content="Soirée quizz football organisée par Foot-com à la fac : 6 manches, des lots à gagner. Inscrivez-vous !">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="jeux.css">
 </head>
 <body>
 
   <header class="entete">
-    <a class="logo" href="index.html">Foot-com</a>
+    <a class="logo" href="#accueil">Foot-com</a>
     <nav>
-      <a href="index.html#infos">Infos</a>
-      <a href="index.html#manches">Les manches</a>
-      <a href="index.html#lots">Lots</a>
-      <a href="jeux.html" aria-current="page">Mini-jeux</a>
-      <a class="nav-inscription" href="index.html#inscription">S'inscrire</a>
+      <a href="#infos">Infos</a>
+      <a href="#manches">Les manches</a>
+      <a href="#lots">Lots</a>
+      <a class="nav-inscription" href="#inscription">S'inscrire</a>
     </nav>
   </header>
 
   <main>
 
-    <section class="hero-jeux">
-      <h1>Mini-jeux</h1>
-      <p>Entraînez-vous avant la soirée « Quizz Football » : deux jeux pour tester vos connaissances.</p>
-    </section>
-
-    <div class="onglets" role="tablist" aria-label="Choix du jeu">
-      <button type="button" class="onglet" role="tab" id="onglet-citer" aria-selected="true" aria-controls="panneau-citer">Citez-les tous</button>
-      <button type="button" class="onglet" role="tab" id="onglet-compo" aria-selected="false" aria-controls="panneau-compo">Compos à compléter</button>
-    </div>
-
-    <!-- ===== JEU 1 : CITEZ-LES TOUS ===== -->
-    <section class="bloc" id="panneau-citer" role="tabpanel" aria-labelledby="onglet-citer">
-      <h2>Citez-les tous</h2>
-
-      <div id="menu-citer">
-        <p class="chapo">Choisissez un thème, lancez le chrono et citez le plus de noms possible. Les bonnes réponses se valident toutes seules. Pas besoin d'accents ni de majuscules : le nom de famille suffit. Une petite faute de frappe est tolérée si vous appuyez sur Entrée.</p>
-        <div id="choix-themes" class="choix"></div>
-      </div>
-
-      <div id="jeu-citer" hidden>
-        <div class="barre-jeu">
-          <div>
-            <p class="theme-titre" id="citer-titre"></p>
-            <p class="consigne" id="citer-consigne"></p>
-          </div>
-          <div class="compteurs">
-            <span class="compteur" id="citer-score">0 / 0</span>
-            <span class="compteur" id="citer-chrono">00:00</span>
-          </div>
-        </div>
-
-        <div class="saisie">
-          <input type="text" id="citer-saisie" placeholder="Tapez un nom..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tapez un nom" disabled>
-          <button type="button" class="bouton" id="citer-demarrer">Lancer le chrono</button>
-        </div>
-
-        <p class="message-jeu" id="citer-message" role="status"></p>
-
-        <div id="citer-grille"></div>
-
-        <div class="actions">
-          <button type="button" class="bouton-secondaire" id="citer-abandon" hidden>Abandonner</button>
-          <button type="button" class="bouton-secondaire" id="citer-rejouer" hidden>Rejouer</button>
-          <button type="button" class="bouton-secondaire" id="citer-retour">Changer de thème</button>
-        </div>
+    <!-- ACCUEIL : le rond central du terrain -->
+    <section class="hero" id="accueil">
+      <div class="rond-central">
+        <p class="organisateur">Foot-com présente</p>
+        <h1>Soirée<br>« Quizz Football »</h1>
+        <p class="accroche">6 manches. Des dizaines de participants. Un seul vainqueur.</p>
+        <a class="bouton" href="#inscription">Je m'inscris</a>
       </div>
     </section>
 
-    <!-- ===== JEU 2 : COMPOS À COMPLÉTER ===== -->
-    <section class="bloc" id="panneau-compo" role="tabpanel" aria-labelledby="onglet-compo" hidden>
-      <h2>Compos à compléter</h2>
-
-      <div id="menu-compo">
-        <p class="chapo">Une composition d'équipe s'affiche avec des joueurs manquants. Retrouvez chaque nom : une pastille jaune indique le poste du joueur à trouver. Le nom de famille suffit.</p>
-
-        <div class="niveaux" id="niveaux">
-          <span class="niveaux-titre">Niveau :</span>
-          <button type="button" class="niveau" data-cache="5" aria-pressed="false">Facile · 5 cachés</button>
-          <button type="button" class="niveau" data-cache="8" aria-pressed="true">Moyen · 8 cachés</button>
-          <button type="button" class="niveau" data-cache="11" aria-pressed="false">Expert · 11 cachés</button>
+    <!-- INFOS PRATIQUES -->
+    <section class="bloc" id="infos">
+      <h2>Infos pratiques</h2>
+      <dl class="infos">
+        <div>
+          <dt>Date</dt>
+          <dd>À confirmer</dd>
         </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd>À la fac (salle à confirmer)</dd>
+        </div>
+        <div>
+          <dt>Participants</dt>
+          <dd>Plusieurs dizaines de joueurs en compétition</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>6 manches, 10 qualifiés après la première, finale à 3</dd>
+        </div>
+      </dl>
+      <p class="note">La date et le lieu seront communiqués par e-mail aux inscrits dès qu'ils sont fixés.</p>
+    </section>
 
-        <div id="choix-compos" class="choix"></div>
-      </div>
+    <!-- LES MANCHES -->
+    <section class="bloc" id="manches">
+      <h2>Les 6 manches</h2>
+      <p class="chapo">Tout le monde joue la première manche. Les 10 meilleurs restent pour les 5 manches suivantes, et les 3 meilleurs se retrouvent en finale. Ouvrez chaque « exemple » pour vous tester avant le jour J.</p>
 
-      <div id="jeu-compo" hidden>
-        <div class="barre-jeu">
+      <ol class="manches">
+
+        <!-- MANCHE 1 -->
+        <li>
+          <span class="num">1</span>
           <div>
-            <p class="theme-titre" id="compo-titre"></p>
-            <p class="consigne" id="compo-detail"></p>
+            <h3>Coup d'envoi</h3>
+            <p>Une manche Kahoot ouverte à tous les participants. À la fin, les 10 meilleurs au classement se qualifient pour la suite.</p>
+            <p class="badges"><span class="badge">Kahoot</span><span class="badge">20 à 25 min</span><span class="badge">Tous les participants</span></p>
+            <details class="exemple">
+              <summary>Testez-vous : exemple</summary>
+              <div class="contenu">
+                <p><strong>Quel joueur détient le record de buts marqués lors d'une seule Coupe du monde ?</strong></p>
+                <p>A. Pelé<br>B. Just Fontaine<br>C. Gerd Müller<br>D. Miroslav Klose</p>
+                <details class="solution">
+                  <summary>Voir la réponse</summary>
+                  <p>B. Just Fontaine, avec 13 buts en 1958.</p>
+                </details>
+              </div>
+            </details>
           </div>
-          <div class="compteurs">
-            <span class="compteur" id="compo-score">0 / 0</span>
+        </li>
+
+        <!-- MANCHE 2 -->
+        <li>
+          <span class="num">2</span>
+          <div>
+            <h3>L'ardoise du coach</h3>
+            <p>Des questions générales sur le football. Chaque joueur écrit sa réponse sur une ardoise.</p>
+            <p class="badges"><span class="badge">Questions générales</span><span class="badge">Réponse sur ardoise</span></p>
+            <details class="exemple">
+              <summary>Testez-vous : exemple</summary>
+              <div class="contenu">
+                <p><strong>Quel club français a remporté la Ligue des champions en 1993 ?</strong></p>
+                <details class="solution">
+                  <summary>Voir la réponse</summary>
+                  <p>L'Olympique de Marseille, vainqueur de l'AC Milan (1-0) en finale à Munich.</p>
+                </details>
+              </div>
+            </details>
           </div>
+        </li>
+
+        <!-- MANCHE 3 -->
+        <li>
+          <span class="num">3</span>
+          <div>
+            <h3>Face-à-face</h3>
+            <p>Des duels en 1 contre 1, formés par tirage au sort. Chaque duel se joue sur un thème au choix, et le plus rapide à répondre l'emporte.</p>
+            <p class="badges"><span class="badge">1 contre 1</span><span class="badge">Tirage au sort</span><span class="badge">Rapidité</span></p>
+            <details class="exemple">
+              <summary>Testez-vous : exemple</summary>
+              <div class="contenu">
+                <p>Thème choisi : <strong>la Coupe du monde</strong></p>
+                <p><strong>Qui a marqué le but de la victoire de l'Allemagne en finale de la Coupe du monde 2014 ?</strong></p>
+                <details class="solution">
+                  <summary>Voir la réponse</summary>
+                  <p>Mario Götze, en prolongation, face à l'Argentine (1-0).</p>
+                </details>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <!-- MANCHE 4 -->
+        <li>
+          <span class="num">4</span>
+          <div>
+            <h3>La compo</h3>
+            <p>Trouvez le 11 ! Une composition d'équipe s'affiche avec des cases vides, et chaque participant doit retrouver un joueur tiré au hasard.</p>
+            <p class="badges"><span class="badge">Trouve le 11</span><span class="badge">Un joueur au hasard</span></p>
+            <details class="exemple">
+              <summary>Testez-vous : exemple</summary>
+              <div class="contenu">
+                <p><strong>France, finale de la Coupe du monde 2018 (France – Croatie). Retrouvez les 3 joueurs manquants.</strong></p>
+                <p class="compo">
+                  Gardien : Hugo Lloris<br>
+                  Défense : <span class="trou">?</span>, Raphaël Varane, Samuel Umtiti, Lucas Hernandez<br>
+                  Milieu : <span class="trou">?</span>, Paul Pogba, Blaise Matuidi<br>
+                  Attaque : <span class="trou">?</span>, Antoine Griezmann, Olivier Giroud
+                </p>
+                <details class="solution">
+                  <summary>Voir la réponse</summary>
+                  <p>Benjamin Pavard (défense), N'Golo Kanté (milieu) et Kylian Mbappé (attaque).</p>
+                </details>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <!-- MANCHE 5 -->
+        <li>
+          <span class="num">5</span>
+          <div>
+            <h3>Manche mystère</h3>
+            <p>Le format de cette manche reste une surprise. Il sera dévoilé avant la soirée.</p>
+            <p class="badges"><span class="badge">À venir</span></p>
+          </div>
+        </li>
+
+        <!-- MANCHE 6 : FINALE -->
+        <li>
+          <span class="num">6</span>
+          <div>
+            <h3>La finale</h3>
+            <p>Les 3 meilleurs s'affrontent sur 3 épreuves différentes.</p>
+            <p class="badges"><span class="badge">3 finalistes</span><span class="badge">3 épreuves</span></p>
+
+            <div class="epreuves">
+
+              <div class="epreuve">
+                <h4>Épreuve 1 : les enchères</h4>
+                <p>Un thème est annoncé. Chaque finaliste dit combien de réponses il peut donner, et celui qui annonce le plus doit prouver qu'il en est capable.</p>
+                <details class="exemple">
+                  <summary>Testez-vous : exemple</summary>
+                  <div class="contenu">
+                    <p>Thème : <strong>les joueurs du groupe de la France championne du monde 2018 (23 joueurs).</strong></p>
+                    <p>Combien pouvez-vous en citer en 30 secondes ?</p>
+                    <details class="solution">
+                      <summary>Voir la liste</summary>
+                      <p>Gardiens : Lloris, Mandanda, Areola.<br>
+                      Défenseurs : Pavard, Varane, Umtiti, Hernandez, Kimpembe, Sidibé, Rami, Mendy.<br>
+                      Milieux : Kanté, Pogba, Matuidi, Tolisso, Nzonzi, Lemar.<br>
+                      Attaquants : Mbappé, Griezmann, Giroud, Dembélé, Fekir, Thauvin.</p>
+                    </details>
+                  </div>
+                </details>
+              </div>
+
+              <div class="epreuve">
+                <h4>Épreuve 2 : les buteurs</h4>
+                <p>Un match est annoncé avec son score. Retrouvez le nom de tous les buteurs.</p>
+                <details class="exemple">
+                  <summary>Testez-vous : exemple</summary>
+                  <div class="contenu">
+                    <p><strong>France – Croatie, finale de la Coupe du monde 2018 : 4-2. Retrouvez les 6 buts.</strong></p>
+                    <details class="solution">
+                      <summary>Voir la réponse</summary>
+                      <p>Mandžukić (contre son camp, 18e), Perišić (28e), Griezmann (penalty, 38e), Pogba (59e), Mbappé (65e), Mandžukić (69e).</p>
+                    </details>
+                  </div>
+                </details>
+              </div>
+
+              <div class="epreuve">
+                <h4>Épreuve 3 : les noms à tour de rôle</h4>
+                <p>Un thème précis est donné. Les finalistes citent un nom chacun leur tour, sans répéter un nom déjà dit. Celui qui sèche ou se répète est éliminé.</p>
+                <details class="exemple">
+                  <summary>Testez-vous : exemple</summary>
+                  <div class="contenu">
+                    <p>Thème : <strong>les gardiens de but français.</strong></p>
+                    <p>Combien pouvez-vous en citer en 20 secondes ?</p>
+                    <details class="solution">
+                      <summary>Voir quelques idées</summary>
+                      <p>Lloris, Barthez, Lama, Mandanda, Maignan…</p>
+                    </details>
+                  </div>
+                </details>
+              </div>
+
+            </div>
+          </div>
+        </li>
+
+      </ol>
+      <p class="note">L'organisation de la soirée peut encore évoluer. Les infos seront mises à jour sur cette page.</p>
+    </section>
+
+    <!-- LOTS -->
+    <section class="bloc" id="lots">
+      <h2>Des lots à gagner</h2>
+      <div class="podium">
+        <div class="marche marche-2">
+          <span class="place">2<sup>e</sup></span>
+          <p>Lot à dévoiler</p>
         </div>
-
-        <div class="terrain" id="terrain"></div>
-
-        <p class="legende">G : gardien · D : défenseur · M : milieu · A : ailier · BU : attaquant</p>
-        <p class="message-jeu" id="compo-message" role="status"></p>
-
-        <div class="actions">
-          <button type="button" class="bouton" id="compo-verifier">Vérifier</button>
-          <button type="button" class="bouton-secondaire" id="compo-solution">Voir la solution</button>
-          <button type="button" class="bouton-secondaire" id="compo-nouvelle">Nouvelle grille</button>
-          <button type="button" class="bouton-secondaire" id="compo-retour">Changer de compo</button>
+        <div class="marche marche-1">
+          <span class="place">1<sup>er</sup></span>
+          <p>Lot à dévoiler</p>
+        </div>
+        <div class="marche marche-3">
+          <span class="place">3<sup>e</sup></span>
+          <p>Lot à dévoiler</p>
         </div>
       </div>
+      <p class="note">Les lots seront annoncés prochainement sur cette page.</p>
+    </section>
+
+    <!-- INSCRIPTION -->
+    <section class="bloc bloc-inscription" id="inscription">
+      <h2>Inscription</h2>
+      <p class="chapo">Remplissez le formulaire : votre place est à vous une fois la demande envoyée.</p>
+
+      <form id="formulaire" novalidate>
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+        </div>
+
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="family-name" required>
+        </div>
+
+        <div class="champ">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="champ">
+          <label for="formation">Formation et année <span class="facultatif">(facultatif)</span></label>
+          <input type="text" id="formation" name="formation" placeholder="Ex. : Licence 2 Droit">
+        </div>
+
+        <div class="champ">
+          <label for="equipe">Nom d'équipe <span class="facultatif">(facultatif)</span></label>
+          <input type="text" id="equipe" name="equipe">
+        </div>
+
+        <div class="champ champ-case">
+          <input type="checkbox" id="accord" name="accord" required>
+          <label for="accord">J'accepte d'être contacté par e-mail pour les informations sur l'événement.</label>
+        </div>
+
+        <p id="erreur" class="message erreur" role="alert" hidden></p>
+
+        <button type="submit" class="bouton">Envoyer mon inscription</button>
+      </form>
+
+      <p id="succes" class="message succes" role="status" hidden>
+        Votre e-mail d'inscription est prêt. Envoyez-le depuis votre messagerie pour valider votre place.
+      </p>
     </section>
 
   </main>
 
   <footer>
     <p><strong>Foot-com</strong> · Soirée « Quizz Football »</p>
-    <p class="petit"><a href="index.html">Retour à l'accueil</a></p>
+    <p class="petit">Une question ? <a href="mailto:foot-com@exemple.fr">foot-com@exemple.fr</a></p>
   </footer>
 
-  <script src="jeux.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
