@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-jeux – Foot-com</title>
+  <meta name="description" content="Entraînez-vous avant la soirée Quizz Football : citez-les tous et compos à compléter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="jeux.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Foot-com</a>
+    <nav>
+      <a href="index.html#infos">Infos</a>
+      <a href="index.html#manches">Les manches</a>
+      <a href="index.html#lots">Lots</a>
+      <a href="jeux.html" aria-current="page">Mini-jeux</a>
+      <a class="nav-inscription" href="index.html#inscription">S'inscrire</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero-jeux">
+      <h1>Mini-jeux</h1>
+      <p>Entraînez-vous avant la soirée « Quizz Football » : deux jeux pour tester vos connaissances.</p>
+    </section>
+
+    <div class="onglets" role="tablist" aria-label="Choix du jeu">
+      <button type="button" class="onglet" role="tab" id="onglet-citer" aria-selected="true" aria-controls="panneau-citer">Citez-les tous</button>
+      <button type="button" class="onglet" role="tab" id="onglet-compo" aria-selected="false" aria-controls="panneau-compo">Compos à compléter</button>
+    </div>
+
+    <!-- ===== JEU 1 : CITEZ-LES TOUS ===== -->
+    <section class="bloc" id="panneau-citer" role="tabpanel" aria-labelledby="onglet-citer">
+      <h2>Citez-les tous</h2>
+
+      <div id="menu-citer">
+        <p class="chapo">Choisissez un thème, lancez le chrono et citez le plus de noms possible. Les bonnes réponses se valident toutes seules. Pas besoin d'accents ni de majuscules : le nom de famille suffit. Une petite faute de frappe est tolérée si vous appuyez sur Entrée.</p>
+        <div id="choix-themes" class="choix"></div>
+      </div>
+
+      <div id="jeu-citer" hidden>
+        <div class="barre-jeu">
+          <div>
+            <p class="theme-titre" id="citer-titre"></p>
+            <p class="consigne" id="citer-consigne"></p>
+          </div>
+          <div class="compteurs">
+            <span class="compteur" id="citer-score">0 / 0</span>
+            <span class="compteur" id="citer-chrono">00:00</span>
+          </div>
+        </div>
+
+        <div class="saisie">
+          <input type="text" id="citer-saisie" placeholder="Tapez un nom..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tapez un nom" disabled>
+          <button type="button" class="bouton" id="citer-demarrer">Lancer le chrono</button>
+        </div>
+
+        <p class="message-jeu" id="citer-message" role="status"></p>
+
+        <div id="citer-grille"></div>
+
+        <div class="actions">
+          <button type="button" class="bouton-secondaire" id="citer-abandon" hidden>Abandonner</button>
+          <button type="button" class="bouton-secondaire" id="citer-rejouer" hidden>Rejouer</button>
+          <button type="button" class="bouton-secondaire" id="citer-retour">Changer de thème</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JEU 2 : COMPOS À COMPLÉTER ===== -->
+    <section class="bloc" id="panneau-compo" role="tabpanel" aria-labelledby="onglet-compo" hidden>
+      <h2>Compos à compléter</h2>
+
+      <div id="menu-compo">
+        <p class="chapo">Une composition d'équipe s'affiche avec des joueurs manquants. Retrouvez chaque nom : une pastille jaune indique le poste du joueur à trouver. Le nom de famille suffit.</p>
+
+        <div class="niveaux" id="niveaux">
+          <span class="niveaux-titre">Niveau :</span>
+          <button type="button" class="niveau" data-cache="5" aria-pressed="false">Facile · 5 cachés</button>
+          <button type="button" class="niveau" data-cache="8" aria-pressed="true">Moyen · 8 cachés</button>
+          <button type="button" class="niveau" data-cache="11" aria-pressed="false">Expert · 11 cachés</button>
+        </div>
+
+        <div id="choix-compos" class="choix"></div>
+      </div>
+
+      <div id="jeu-compo" hidden>
+        <div class="barre-jeu">
+          <div>
+            <p class="theme-titre" id="compo-titre"></p>
+            <p class="consigne" id="compo-detail"></p>
+          </div>
+          <div class="compteurs">
+            <span class="compteur" id="compo-score">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="terrain" id="terrain"></div>
+
+        <p class="legende">G : gardien · D : défenseur · M : milieu · A : ailier · BU : attaquant</p>
+        <p class="message-jeu" id="compo-message" role="status"></p>
+
+        <div class="actions">
+          <button type="button" class="bouton" id="compo-verifier">Vérifier</button>
+          <button type="button" class="bouton-secondaire" id="compo-solution">Voir la solution</button>
+          <button type="button" class="bouton-secondaire" id="compo-nouvelle">Nouvelle grille</button>
+          <button type="button" class="bouton-secondaire" id="compo-retour">Changer de compo</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Foot-com</strong> · Soirée « Quizz Football »</p>
+    <p class="petit"><a href="index.html">Retour à l'accueil</a></p>
+  </footer>
+
+  <script src="jeux.js"></script>
+</body>
+</html>

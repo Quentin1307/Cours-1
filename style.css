@@ -1,0 +1,547 @@
+/* ===== 1. Palette : le terrain ===== */
+:root {
+  --pelouse-claire: #2f9142;
+  --pelouse-foncee: #297f3a;
+  --pelouse-nuit: #14472080;
+  --ligne: #ffffff;
+  --jaune: #ffd23f;   /* carton jaune : accent des boutons */
+  --rouge: #ff6b5e;   /* messages d'erreur */
+  --ecriture-titre: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --ecriture-texte: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fond : bandes de tonte de la pelouse */
+body {
+  margin: 0;
+  font-family: var(--ecriture-texte);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ligne);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--pelouse-claire) 0 90px,
+      var(--pelouse-foncee) 90px 180px
+    );
+}
+
+h1, h2, h3 {
+  font-family: var(--ecriture-titre);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+a {
+  color: var(--ligne);
+}
+
+/* ===== 2. En-tête ===== */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.8rem 2rem;
+  background: #0f3a1a;
+  border-bottom: 3px solid var(--ligne);
+}
+
+.logo {
+  font-family: var(--ecriture-titre);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.entete nav a {
+  margin-left: 1.25rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.entete nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.entete nav .nav-inscription {
+  padding: 0.35rem 0.9rem;
+  background: var(--jaune);
+  color: #10301a;
+  border-radius: 4px;
+}
+
+.entete nav .nav-inscription:hover {
+  text-decoration: none;
+  filter: brightness(0.95);
+}
+
+/* ===== 3. Structure générale ===== */
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+/* ===== 4. Accueil : le rond central ===== */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0 3rem;
+}
+
+/* ligne médiane qui traverse le rond */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ligne);
+}
+
+.rond-central {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 32rem);
+  aspect-ratio: 1 / 1;
+  padding: 2rem;
+  text-align: center;
+  border: 3px solid var(--ligne);
+  border-radius: 50%;
+  background: #1d6a2f;   /* masque la ligne médiane derrière le texte */
+}
+
+.organisateur {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.rond-central h1 {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  margin-bottom: 1rem;
+}
+
+.accroche {
+  max-width: 20rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* ===== 5. Boutons ===== */
+.bouton {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--jaune);
+  color: #10301a;
+  font-family: var(--ecriture-titre);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== 6. Blocs de contenu : zones tracées à la chaux ===== */
+.bloc {
+  margin-top: 3rem;
+  padding: 2rem;
+  border: 3px solid var(--ligne);
+  background: rgba(10, 50, 20, 0.55);
+}
+
+.bloc h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.chapo {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+}
+
+.note {
+  margin: 1.5rem 0 0;
+  font-size: 0.98rem;
+  opacity: 0.9;
+}
+
+/* ===== 7. Infos pratiques ===== */
+.infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.infos div {
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--jaune);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.infos dt {
+  font-family: var(--ecriture-titre);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--jaune);
+}
+
+.infos dd {
+  margin: 0.2rem 0 0;
+}
+
+/* ===== 8. Les manches (vraie séquence : numérotation utile) ===== */
+.manches {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manches li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--ligne);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.num {
+  flex: 0 0 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ligne);
+  border-radius: 50%;
+  font-family: var(--ecriture-titre);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.manches h3 {
+  font-size: 1.35rem;
+}
+
+.manches p {
+  margin: 0.2rem 0 0;
+}
+
+/* ===== 9. Podium ===== */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.marche {
+  flex: 1;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  border: 3px solid var(--ligne);
+  border-bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.marche-1 {
+  min-height: 11rem;
+  background: rgba(255, 210, 63, 0.25);
+  border-color: var(--jaune);
+}
+
+.marche-2 {
+  min-height: 8.5rem;
+}
+
+.marche-3 {
+  min-height: 7rem;
+}
+
+.place {
+  font-family: var(--ecriture-titre);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.place sup {
+  font-size: 1rem;
+}
+
+.marche p {
+  margin: 0.5rem 0 0;
+  font-size: 0.98rem;
+}
+
+/* ===== 10. Formulaire d'inscription ===== */
+.bloc-inscription form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 32rem;
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.facultatif {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.champ input[type="text"],
+.champ input[type="email"] {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--ligne);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #10301a;
+  font: inherit;
+}
+
+.champ-case {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.7rem;
+}
+
+.champ-case input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.2rem;
+  accent-color: var(--jaune);
+}
+
+.champ-case label {
+  font-weight: 400;
+}
+
+.message {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.erreur {
+  border-color: var(--rouge);
+}
+
+.succes {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  border-color: var(--jaune);
+}
+
+.message[hidden] {
+  display: none;
+}
+
+/* ===== 11. Pied de page ===== */
+footer {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: #0f3a1a;
+  border-top: 3px solid var(--ligne);
+}
+
+footer p {
+  margin: 0.2rem 0;
+}
+
+.petit {
+  font-size: 0.98rem;
+}
+
+/* ===== 12. Accessibilité ===== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bouton {
+    transition: none;
+  }
+}
+
+/* ===== 13. Téléphone ===== */
+@media (max-width: 600px) {
+  .entete {
+    padding: 0.7rem 1rem;
+  }
+  .entete nav a {
+    margin: 0 0.9rem 0 0;
+  }
+  .bloc {
+    padding: 1.4rem 1rem;
+  }
+  .rond-central {
+    border-radius: 2rem;
+    aspect-ratio: auto;
+    padding: 2rem 1.2rem;
+  }
+  .manches li {
+    gap: 0.9rem;
+  }
+}/* ===== Ajouts : manches détaillées ===== */
+.manches li {
+  align-items: flex-start;
+}
+
+.manches li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.manches h3 {
+  margin-top: 0.15rem;
+}
+
+/* pastilles : durée, format... */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+}
+
+.badge {
+  padding: 0.1rem 0.8rem;
+  border-radius: 999px;
+  background: var(--jaune);
+  color: #10301a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* bloc "Testez-vous" repliable */
+.exemple {
+  margin-top: 1rem;
+  border: 2px dashed var(--ligne);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.exemple > summary {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  font-family: var(--ecriture-titre);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.exemple .contenu {
+  padding: 0 0.9rem 0.9rem;
+}
+
+.exemple .contenu p {
+  margin: 0.5rem 0;
+}
+
+/* réponse cachée */
+.solution {
+  margin-top: 0.8rem;
+  border-left: 4px solid var(--jaune);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.solution > summary {
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.solution p {
+  margin: 0;
+  padding: 0 0.8rem 0.7rem;
+}
+
+/* case vide dans la compo */
+.trou {
+  display: inline-block;
+  min-width: 2.2rem;
+  text-align: center;
+  border-bottom: 2px solid var(--jaune);
+  color: var(--jaune);
+  font-weight: 700;
+}
+
+/* les 3 épreuves de la finale */
+.epreuves {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.2rem;
+}
+
+.epreuve {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--jaune);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.epreuve h4 {
+  margin: 0 0 0.3rem;
+  font-family: var(--ecriture-titre);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.epreuve > p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .manches li {
+    flex-direction: column;
+  }
+}
