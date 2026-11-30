@@ -1,11 +1,10 @@
-/* ===== 1. Palette : le terrain ===== */
 :root {
-  --pelouse-claire: #2f9142;
-  --pelouse-foncee: #297f3a;
-  --pelouse-nuit: #14472080;
+  --pelouse-claire: #0b0474;
+  --pelouse-foncee: #090360;
+  --pelouse-nuit: #05023a80;
   --ligne: #ffffff;
-  --jaune: #ffd23f;   /* carton jaune : accent des boutons */
-  --rouge: #ff6b5e;   /* messages d'erreur */
+  --jaune: #f67828;   /* orange : accent des boutons */
+  --rouge: #ff5c8a;   /* messages d'erreur */
   --ecriture-titre: "Oswald", Impact, "Arial Narrow", sans-serif;
   --ecriture-texte: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -57,7 +56,7 @@ a {
   align-items: center;
   gap: 0.5rem 1.5rem;
   padding: 0.8rem 2rem;
-  background: #0f3a1a;
+  background: #05023a;
   border-bottom: 3px solid var(--ligne);
 }
 
@@ -84,7 +83,7 @@ a {
 .entete nav .nav-inscription {
   padding: 0.35rem 0.9rem;
   background: var(--jaune);
-  color: #10301a;
+  color: #05023a;
   border-radius: 4px;
 }
 
@@ -132,7 +131,7 @@ main {
   text-align: center;
   border: 3px solid var(--ligne);
   border-radius: 50%;
-  background: #1d6a2f;   /* masque la ligne médiane derrière le texte */
+  background: #070250;   /* masque la ligne médiane derrière le texte */
 }
 
 .organisateur {
@@ -159,7 +158,7 @@ main {
   border: 0;
   border-radius: 6px;
   background: var(--jaune);
-  color: #10301a;
+  color: #05023a;
   font-family: var(--ecriture-titre);
   font-size: 1.1rem;
   font-weight: 700;
@@ -179,7 +178,7 @@ main {
   margin-top: 3rem;
   padding: 2rem;
   border: 3px solid var(--ligne);
-  background: rgba(10, 50, 20, 0.55);
+  background: rgba(3, 1, 40, 0.55);
 }
 
 .bloc h2 {
@@ -283,7 +282,7 @@ main {
 
 .marche-1 {
   min-height: 11rem;
-  background: rgba(255, 210, 63, 0.25);
+  background: rgba(246, 120, 40, 0.25);
   border-color: var(--jaune);
 }
 
@@ -339,7 +338,7 @@ main {
   border: 2px solid var(--ligne);
   border-radius: 4px;
   background: #ffffff;
-  color: #10301a;
+  color: #05023a;
   font: inherit;
 }
 
@@ -385,7 +384,7 @@ main {
 footer {
   padding: 2rem 1.25rem;
   text-align: center;
-  background: #0f3a1a;
+  background: #05023a;
   border-top: 3px solid var(--ligne);
 }
 
@@ -433,7 +432,9 @@ input:focus-visible {
   .manches li {
     gap: 0.9rem;
   }
-}/* ===== Ajouts : manches détaillées ===== */
+}
+
+/* ===== Ajouts : manches détaillées ===== */
 .manches li {
   align-items: flex-start;
 }
@@ -459,7 +460,7 @@ input:focus-visible {
   padding: 0.1rem 0.8rem;
   border-radius: 999px;
   background: var(--jaune);
-  color: #10301a;
+  color: #05023a;
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -544,4 +545,24 @@ input:focus-visible {
   .manches li {
     flex-direction: column;
   }
+}
+
+/* ===== Ajout : lien Instagram ===== */
+.infos a {
+  text-underline-offset: 3px;
+}
+
+.insta {
+  display: inline-block;
+  margin: 0.6rem 0;
+  padding: 0.45rem 1.1rem;
+  border: 2px solid var(--jaune);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.insta:hover {
+  background: var(--jaune);
+  color: #05023a;
 }

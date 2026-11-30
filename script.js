@@ -1,4 +1,3 @@
-// Collez ici l'URL de votre application Web Google (celle qui finit par /exec)
 const URL_INSCRIPTION = "https://script.google.com/macros/s/AKfycbxNtbP0pccm28kZA5ue2GbBxZUV_msz1YT_NT5ounJz1i1Fsn9gKMxUgQtgZzD3ZPqAMA/exec";
 
 const formulaire = document.getElementById("formulaire");
@@ -43,7 +42,7 @@ formulaire.addEventListener("submit", function (evenement) {
     body: donnees
   })
     .then(function () {
-      succes.textContent = "Merci " + prenom + ", votre inscription est enregistrée ! Vous recevrez un e-mail avec la date et le lieu.";
+      succes.textContent = "Merci " + prenom + ", votre inscription est enregistrée ! Rendez-vous le 1er décembre au Barjoe à Avignon.";
       succes.hidden = false;
       formulaire.reset();
     })
